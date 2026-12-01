@@ -13,19 +13,19 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 // tela dos servicos prestados (atendimentos)
-// usa o controller de cliente nas buscas por cliente
-// e o controller de servico pra mostrar o valor do servico antes de cobrar
+// usa o servicoPrestadoController de cliente nas buscas por cliente
+// e o servicoPrestadoController de servico pra mostrar o valor do servico antes de cobrar
 public class UiCmdServicoPrestado {
 
     private Scanner teclado;
-    private ServicoPrestadoController controller;
+    private ServicoPrestadoController servicoPrestadoController;
     private ClienteController controllerCliente;
     private ServicoController controllerServico;
 
-    public UiCmdServicoPrestado(ServicoPrestadoController controller, ClienteController controllerCliente,
+    public UiCmdServicoPrestado(ServicoPrestadoController servicoPrestadoController, ClienteController controllerCliente,
                                 ServicoController controllerServico) {
         teclado = Leitor.getTeclado();
-        this.controller = controller;
+        this.servicoPrestadoController = servicoPrestadoController;
         this.controllerCliente = controllerCliente;
         this.controllerServico = controllerServico;
     }
@@ -82,7 +82,7 @@ public class UiCmdServicoPrestado {
     private void adicionar() {
         int id = Leitor.lerInteiro(teclado, "Id do atendimento: ");
 
-        if (controller.buscar(id) != null) {
+        if (servicoPrestadoController.buscar(id) != null) {
             System.out.println("ja existe um atendimento com esse id");
             return;
         }
@@ -107,7 +107,7 @@ public class UiCmdServicoPrestado {
         // as regras (data no passado e valor negativo) ficam no service
         // se alguma for quebrada ele lanca a excecao e a mensagem aparece aqui
         try {
-            if (controller.adicionar(id, idPet, idServico, valorCobrado, data)) {
+            if (servicoPrestadoController.adicionar(id, idPet, idServico, valorCobrado, data)) {
                 System.out.println("atendimento registrado");
             } else {
                 System.out.println("pet nao encontrado");
@@ -118,12 +118,12 @@ public class UiCmdServicoPrestado {
     }
 
     private void listar() {
-        mostrarLista(controller.listar());
+        mostrarLista(servicoPrestadoController.listar());
     }
 
     private void buscar() {
         int id = Leitor.lerInteiro(teclado, "Id do atendimento: ");
-        ServicoPrestado sp = controller.buscar(id);
+        ServicoPrestado sp = servicoPrestadoController.buscar(id);
 
         if (sp == null) {
             System.out.println("atendimento nao encontrado");
@@ -135,7 +135,7 @@ public class UiCmdServicoPrestado {
     private void apagar() {
         int id = Leitor.lerInteiro(teclado, "Id do atendimento: ");
 
-        if (controller.removerServicoPrestado(id)) {
+        if (servicoPrestadoController.removerServicoPrestado(id)) {
             System.out.println("atendimento removido");
         } else {
             System.out.println("atendimento nao encontrado");
@@ -146,7 +146,7 @@ public class UiCmdServicoPrestado {
         LocalDate inicio = Leitor.lerData(teclado, "Data inicial (dd/MM/aaaa): ");
         LocalDate fim = Leitor.lerData(teclado, "Data final (dd/MM/aaaa): ");
 
-        mostrarLista(controller.buscarPorPeriodo(inicio, fim));
+        mostrarLista(servicoPrestadoController.buscarPorPeriodo(inicio, fim));
     }
 
     private void servicosDoCliente() {
@@ -157,12 +157,12 @@ public class UiCmdServicoPrestado {
             System.out.println("cliente nao encontrado");
             return;
         }
-        mostrarLista(controller.buscarPorCliente(cliente));
+        mostrarLista(servicoPrestadoController.buscarPorCliente(cliente));
     }
 
     private void animaisDoDono() {
         String nome = Leitor.lerTexto(teclado, "Nome do dono: ");
-        ArrayList<Pet> pets = controller.buscarBichosPorNomeDono(nome);
+        ArrayList<Pet> pets = servicoPrestadoController.buscarBichosPorNomeDono(nome);
 
         if (pets.isEmpty()) {
             System.out.println("nenhum animal encontrado");
@@ -180,7 +180,7 @@ public class UiCmdServicoPrestado {
             System.out.println("cliente nao encontrado");
             return;
         }
-        double maior = controller.maiorValorPorCliente(cliente);
+        double maior = servicoPrestadoController.maiorValorPorCliente(cliente);
         System.out.println("maior valor pago por " + cliente.getNome() + ": R$ " + maior);
     }
 
