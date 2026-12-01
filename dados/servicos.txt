@@ -1,5 +1,6 @@
-id;descricao;valor
-1;Banho;50.00
-2;Tosa;70.00
-3;Consulta;120.00
-4;Vacina;90.00
+id;descricao;valor;tipo;crmvOuValorTerceirizado
+1;Banho;50.00;I;CRMV-MG 12345
+2;Tosa;70.00;I;CRMV-MG 12345
+3;Consulta;120.00;I;CRMV-MG 67890
+4;Vacina;90.00;I;CRMV-MG 67890
+5;Acupuntura;80.00;E;60.00

@@ -1,12 +1,13 @@
 package br.edu.ifmg.poo04.model;
 
 // servico oferecido pelo petshop (banho, tosa, consulta...)
-// o valor aqui e o preco de tabela
-public class Servico {
+// a classe e abstrata porque todo servico tem que ser interno ou externo,
+// nao da pra criar um "servico" generico com new Servico()
+public abstract class Servico {
 
     private int id;
     private String descricao;
-    private double valor;
+    private double valor; // valor base do servico
 
     public Servico() {
     }
@@ -16,6 +17,10 @@ public class Servico {
         this.descricao = descricao;
         this.valor = valor;
     }
+
+    // cada tipo de servico calcula o valor final do seu jeito
+    // por isso o metodo e abstrato e as classes filhas sao obrigadas a implementar
+    public abstract double valorFinalDoServico();
 
     public int getId() {
         return id;
@@ -63,6 +68,6 @@ public class Servico {
 
     @Override
     public String toString() {
-        return "Servico " + id + " - " + descricao + " - R$ " + valor;
+        return "Servico " + id + " - " + descricao + " - valor base: R$ " + valor;
     }
 }

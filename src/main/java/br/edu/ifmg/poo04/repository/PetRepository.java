@@ -1,6 +1,7 @@
 package br.edu.ifmg.poo04.repository;
 
 import br.edu.ifmg.poo04.model.Cliente;
+import br.edu.ifmg.poo04.model.Especie;
 import br.edu.ifmg.poo04.model.Pet;
 
 import java.io.BufferedReader;
@@ -67,7 +68,8 @@ public class PetRepository {
 
                 int id = Integer.parseInt(partes[0]);
                 String nome = partes[1];
-                String especie = partes[2];
+                // valueOf transforma o texto (ex: CAO) no valor do enum
+                Especie especie = Especie.valueOf(partes[2].toUpperCase());
                 String raca = partes[3];
                 LocalDate nascimento = LocalDate.parse(partes[4], formato);
                 int idCliente = Integer.parseInt(partes[5]);

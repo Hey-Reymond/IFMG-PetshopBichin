@@ -2,10 +2,11 @@ package br.edu.ifmg.poo04;
 
 import br.edu.ifmg.poo04.controller.*;
 import br.edu.ifmg.poo04.repository.*;
+import br.edu.ifmg.poo04.service.*;
 import br.edu.ifmg.poo04.visao.cmd.*;
 
 // aqui o sistema e montado: cria as camadas e liga uma na outra
-// ordem: repository -> controller -> telas -> menu principal
+// ordem: repository -> service -> controller -> telas -> menu principal
 public class Main {
 
     public static void main(String[] args) {
@@ -23,21 +24,25 @@ public class Main {
         petRepository.carregarDados("dados/pets.txt", clienteRepository);
         servicoPrestadoRepository.carregarDados("dados/servicos_prestados.txt", petRepository, servicoRepository);
 
-        // 3) controllers, recebem os repositorios no construtor
+        // 3) service, so o servico prestado tem regra de negocio
+        // ele recebe o repository e depois vai ser injetado no controller
+        ServicoPrestadoService servicoPrestadoService = new ServicoPrestadoService(servicoPrestadoRepository);
+
+        // 4) controllers, recebem os repositorios (ou o service) no construtor
         ClienteController clienteController = new ClienteController(clienteRepository);
         PetController petController = new PetController(petRepository, clienteRepository);
         ServicoController servicoController = new ServicoController(servicoRepository);
         ServicoPrestadoController servicoPrestadoController =
-                new ServicoPrestadoController(servicoPrestadoRepository, petRepository, servicoRepository);
+                new ServicoPrestadoController(servicoPrestadoService, petRepository, servicoRepository);
 
-        // 4) telas de cada opcao do menu, recebem os controllers
+        // 5) telas de cada opcao do menu, recebem os controllers
         UiCmdCliente uiCmdCliente = new UiCmdCliente(clienteController);
         UiCmdPet uiCmdPet = new UiCmdPet(petController, clienteController);
         UiCmdServico uiCmdServico = new UiCmdServico(servicoController);
         UiCmdServicoPrestado menuServicoPrestado =
-                new UiCmdServicoPrestado(servicoPrestadoController, clienteController);
+                new UiCmdServicoPrestado(servicoPrestadoController, clienteController, servicoController);
 
-        // 5) menu principal recebe as telas e comeca o programa
+        // 6) menu principal recebe as telas e comeca o programa
         UI_Cmd uiCmd = new UI_Cmd(uiCmdCliente, uiCmdPet, uiCmdServico, menuServicoPrestado);
         uiCmd.iniciar();
     }

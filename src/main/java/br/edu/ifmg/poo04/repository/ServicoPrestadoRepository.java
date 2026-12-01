@@ -48,6 +48,17 @@ public class ServicoPrestadoRepository {
         return true;
     }
 
+    // troca o atendimento antigo pelo novo na mesma posicao da lista
+    public boolean alterar(int id, ServicoPrestado novo) {
+        for (int i = 0; i < servicoPrestado.size(); i++) {
+            if (servicoPrestado.get(i).getId() == id) {
+                servicoPrestado.set(i, novo);
+                return true;
+            }
+        }
+        return false;
+    }
+
     // atendimentos entre a data inicial e a final (contando as duas)
     public ArrayList<ServicoPrestado> buscarPorPeriodo(LocalDate inicio, LocalDate fim) {
         ArrayList<ServicoPrestado> resultado = new ArrayList<>();

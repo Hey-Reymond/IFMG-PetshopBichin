@@ -1,6 +1,7 @@
 package br.edu.ifmg.poo04.controller;
 
 import br.edu.ifmg.poo04.model.Cliente;
+import br.edu.ifmg.poo04.model.Especie;
 import br.edu.ifmg.poo04.model.Pet;
 import br.edu.ifmg.poo04.repository.ClienteRepository;
 import br.edu.ifmg.poo04.repository.PetRepository;
@@ -22,7 +23,7 @@ public class PetController {
 
     // a tela manda so o id do cliente, aqui a gente busca o objeto e monta o pet
     // o cliente ja tem que existir nesse ponto (a tela cria antes se precisar)
-    public void adicionar(int id, String nome, String especie, String raca, LocalDate nascimento, int idCliente) {
+    public void adicionar(int id, String nome, Especie especie, String raca, LocalDate nascimento, int idCliente) {
         Cliente dono = repositoryCliente.buscarPorId(idCliente);
         repository.adicionar(new Pet(id, nome, especie, raca, nascimento, dono));
     }

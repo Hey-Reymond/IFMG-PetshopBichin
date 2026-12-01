@@ -1,6 +1,7 @@
 package br.edu.ifmg.poo04.visao.cmd;
 
 import br.edu.ifmg.poo04.controller.ClienteController;
+import br.edu.ifmg.poo04.controller.ServicoController;
 import br.edu.ifmg.poo04.controller.ServicoPrestadoController;
 import br.edu.ifmg.poo04.model.Cliente;
 import br.edu.ifmg.poo04.model.Pet;
@@ -13,16 +14,20 @@ import java.util.Scanner;
 
 // tela dos servicos prestados (atendimentos)
 // usa o controller de cliente nas buscas por cliente
+// e o controller de servico pra mostrar o valor do servico antes de cobrar
 public class UiCmdServicoPrestado {
 
     private Scanner teclado;
     private ServicoPrestadoController controller;
     private ClienteController controllerCliente;
+    private ServicoController controllerServico;
 
-    public UiCmdServicoPrestado(ServicoPrestadoController controller, ClienteController controllerCliente) {
+    public UiCmdServicoPrestado(ServicoPrestadoController controller, ClienteController controllerCliente,
+                                ServicoController controllerServico) {
         teclado = Leitor.getTeclado();
         this.controller = controller;
         this.controllerCliente = controllerCliente;
+        this.controllerServico = controllerServico;
     }
 
     public void iniciar() {
@@ -83,28 +88,33 @@ public class UiCmdServicoPrestado {
         }
 
         int idPet = Leitor.lerInteiro(teclado, "Id do pet: ");
-        Pet pet = controller.buscarPet(idPet);
-        if (pet == null) {
-            System.out.println("pet nao encontrado");
-            return;
-        }
-        System.out.println("pet: " + pet.getNome() + " - dono: " + pet.getCliente().getNome());
 
         int idServico = Leitor.lerInteiro(teclado, "Id do servico: ");
-        Servico servico = controller.buscarServico(idServico);
+        Servico servico = controllerServico.buscar(idServico);
         if (servico == null) {
             System.out.println("servico nao encontrado");
             return;
         }
 
         // mostra o servico e o valor antes de digitar o valor cobrado (regra do trabalho)
-        System.out.println("servico: " + servico.getDescricao() + " - valor: R$ " + servico.getValor());
+        // valorFinalDoServico funciona pros dois tipos (polimorfismo)
+        System.out.println("servico: " + servico.getDescricao()
+                + " - valor: R$ " + servico.valorFinalDoServico());
 
         double valorCobrado = Leitor.lerDouble(teclado, "Valor cobrado: R$ ");
         LocalDate data = Leitor.lerData(teclado, "Data (dd/MM/aaaa): ");
 
-        controller.adicionar(id, idPet, idServico, valorCobrado, data);
-        System.out.println("atendimento registrado");
+        // as regras (data no passado e valor negativo) ficam no service
+        // se alguma for quebrada ele lanca a excecao e a mensagem aparece aqui
+        try {
+            if (controller.adicionar(id, idPet, idServico, valorCobrado, data)) {
+                System.out.println("atendimento registrado");
+            } else {
+                System.out.println("pet nao encontrado");
+            }
+        } catch (IllegalArgumentException e) {
+            System.out.println("erro: " + e.getMessage());
+        }
     }
 
     private void listar() {

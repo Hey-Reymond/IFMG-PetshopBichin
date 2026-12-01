@@ -1,6 +1,8 @@
 package br.edu.ifmg.poo04.repository;
 
 import br.edu.ifmg.poo04.model.Servico;
+import br.edu.ifmg.poo04.model.ServicoExterno;
+import br.edu.ifmg.poo04.model.ServicoInterno;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -42,7 +44,7 @@ public class ServicoRepository {
         return true;
     }
 
-    // cada linha do arquivo: id;descricao;valor
+    // cada linha do arquivo: id;descricao;valor;tipo;crmv ou valor terceirizado
     public void carregarDados(String arquivo) {
         BufferedReader leitor = null;
 
@@ -61,8 +63,16 @@ public class ServicoRepository {
                 int id = Integer.parseInt(partes[0]);
                 String descricao = partes[1];
                 double valor = Double.parseDouble(partes[2]);
+                String tipo = partes[3];
 
-                adicionar(new Servico(id, descricao, valor));
+                // I = interno (ultimo campo e o crmv)
+                // E = externo (ultimo campo e o valor do terceirizado)
+                if (tipo.equals("I")) {
+                    adicionar(new ServicoInterno(id, descricao, valor, partes[4]));
+                } else {
+                    double valorTerceirizado = Double.parseDouble(partes[4]);
+                    adicionar(new ServicoExterno(id, descricao, valor, valorTerceirizado));
+                }
 
                 linha = leitor.readLine();
             }

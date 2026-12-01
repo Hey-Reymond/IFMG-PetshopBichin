@@ -2,6 +2,8 @@ package br.edu.ifmg.poo04.visao.cmd;
 
 import br.edu.ifmg.poo04.controller.ServicoController;
 import br.edu.ifmg.poo04.model.Servico;
+import br.edu.ifmg.poo04.model.ServicoExterno;
+import br.edu.ifmg.poo04.model.ServicoInterno;
 
 import java.util.Scanner;
 
@@ -63,9 +65,24 @@ public class UiCmdServico {
         }
 
         String descricao = Leitor.lerTexto(teclado, "Descricao: ");
-        double valor = Leitor.lerDouble(teclado, "Valor: R$ ");
+        double valor = Leitor.lerDouble(teclado, "Valor base: R$ ");
 
-        controller.adicionar(id, descricao, valor);
+        // pergunta o tipo pra saber qual dado extra pedir
+        int tipo = 0;
+        while (tipo != 1 && tipo != 2) {
+            tipo = Leitor.lerInteiro(teclado, "Qual o tipo do servico: 1) Interno ou 2) Externo: ");
+        }
+
+        String responsavel = null;
+        double valorTerceirizado = 0;
+
+        if (tipo == 1) {
+            responsavel = Leitor.lerTexto(teclado, "CRMV do responsavel pelo servico: ");
+        } else {
+            valorTerceirizado = Leitor.lerDouble(teclado, "Valor do servico terceirizado: R$ ");
+        }
+
+        controller.adicionar(id, descricao, valor, responsavel, valorTerceirizado);
         System.out.println("servico cadastrado");
     }
 
@@ -100,7 +117,18 @@ public class UiCmdServico {
 
         System.out.println(servico);
         servico.setDescricao(Leitor.lerTexto(teclado, "Nova descricao: "));
-        servico.setValor(Leitor.lerDouble(teclado, "Novo valor: R$ "));
+        servico.setValor(Leitor.lerDouble(teclado, "Novo valor base: R$ "));
+
+        // instanceof verifica de qual classe filha e o objeto,
+        // depois faz o cast pra conseguir usar o set especifico dela
+        if (servico instanceof ServicoInterno) {
+            ServicoInterno interno = (ServicoInterno) servico;
+            interno.setCrmv(Leitor.lerTexto(teclado, "Novo CRMV: "));
+        } else if (servico instanceof ServicoExterno) {
+            ServicoExterno externo = (ServicoExterno) servico;
+            externo.setValorTerceirizado(Leitor.lerDouble(teclado, "Novo valor do terceirizado: R$ "));
+        }
+
         System.out.println("servico alterado");
     }
 

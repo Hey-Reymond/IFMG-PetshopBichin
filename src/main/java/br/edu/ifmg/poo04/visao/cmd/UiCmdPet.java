@@ -3,6 +3,7 @@ package br.edu.ifmg.poo04.visao.cmd;
 import br.edu.ifmg.poo04.controller.ClienteController;
 import br.edu.ifmg.poo04.controller.PetController;
 import br.edu.ifmg.poo04.model.Cliente;
+import br.edu.ifmg.poo04.model.Especie;
 import br.edu.ifmg.poo04.model.Pet;
 
 import java.time.LocalDate;
@@ -70,7 +71,7 @@ public class UiCmdPet {
         }
 
         String nome = Leitor.lerTexto(teclado, "Nome: ");
-        String especie = Leitor.lerTexto(teclado, "Especie: ");
+        Especie especie = lerEspecie();
         String raca = Leitor.lerTexto(teclado, "Raca: ");
         LocalDate nascimento = Leitor.lerData(teclado, "Nascimento (dd/MM/aaaa): ");
 
@@ -122,10 +123,29 @@ public class UiCmdPet {
 
         System.out.println(pet);
         pet.setNome(Leitor.lerTexto(teclado, "Novo nome: "));
-        pet.setEspecie(Leitor.lerTexto(teclado, "Nova especie: "));
+        pet.setEspecie(lerEspecie());
         pet.setRaca(Leitor.lerTexto(teclado, "Nova raca: "));
         pet.setNascimento(Leitor.lerData(teclado, "Novo nascimento (dd/MM/aaaa): "));
         System.out.println("pet alterado");
+    }
+
+    // mostra as especies do enum numeradas e o usuario escolhe pelo numero
+    // values() devolve um vetor com todas as opcoes do enum
+    private Especie lerEspecie() {
+        Especie[] especies = Especie.values();
+
+        while (true) {
+            System.out.println("Especie:");
+            for (int i = 0; i < especies.length; i++) {
+                System.out.println("  " + (i + 1) + " - " + especies[i]);
+            }
+            int opcao = Leitor.lerInteiro(teclado, "Escolha: ");
+
+            if (opcao >= 1 && opcao <= especies.length) {
+                return especies[opcao - 1];
+            }
+            System.out.println("opcao invalida");
+        }
     }
 
     private void apagar() {
