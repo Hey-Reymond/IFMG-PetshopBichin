@@ -95,11 +95,22 @@ public class ServicoPrestado {
     public String toString() {
         DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
+        // se o numero de dias for negativo o servico ainda vai acontecer
+        int dias = getDiasDaExecucaoDoServico();
+        String quando;
+        if (dias > 0) {
+            quando = dias + " dia(s) atras";
+        } else if (dias == 0) {
+            quando = "hoje";
+        } else {
+            quando = "daqui a " + (-dias) + " dia(s)";
+        }
+
         return "Atendimento " + id
                 + " - pet: " + pet.getNome()
                 + " - servico: " + servico.getDescricao()
                 + " - cobrado: R$ " + valorCobrado
                 + " - data: " + data.format(formato)
-                + " (" + getDiasDaExecucaoDoServico() + " dias atras)";
+                + " (" + quando + ")";
     }
 }
